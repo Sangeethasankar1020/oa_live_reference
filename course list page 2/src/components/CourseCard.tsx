@@ -1,6 +1,6 @@
-import React from 'react';
-import { Clock, Users, Award } from 'lucide-react';
-import { Course } from '../types/course';
+import React from "react";
+import { Clock, Users, Award } from "lucide-react";
+import { Course } from "../types/course";
 
 interface CourseCardProps {
   course: Course;
@@ -8,22 +8,24 @@ interface CourseCardProps {
 }
 
 const CourseCard: React.FC<CourseCardProps> = ({ course, onViewDetails }) => {
-  const discountPercentage = course.originalPrice 
-    ? Math.round(((course.originalPrice - course.price) / course.originalPrice) * 100)
+  const discountPercentage = course.originalPrice
+    ? Math.round(
+        ((course.originalPrice - course.price) / course.originalPrice) * 100
+      )
     : 0;
 
   const getTechIcon = (tech: string) => {
     const iconMap: { [key: string]: string } = {
-      'MongoDB': '🍃',
-      'Express': '⚡',
-      'React': '⚛️',
-      'Node.js': '🟢',
-      'JavaScript': '📜',
-      'TypeScript': '📘',
-      'Python': '🐍',
-      'SQL': '🗄️',
+      MongoDB: "🍃",
+      Express: "⚡",
+      React: "⚛️",
+      "Node.js": "🟢",
+      JavaScript: "📜",
+      TypeScript: "📘",
+      Python: "🐍",
+      SQL: "🗄️",
     };
-    return iconMap[tech] || '💻';
+    return iconMap[tech] || "💻";
   };
 
   return (
@@ -33,7 +35,9 @@ const CourseCard: React.FC<CourseCardProps> = ({ course, onViewDetails }) => {
         {/* Certification Badge */}
         <div className="absolute top-4 left-4">
           <div className="bg-white bg-opacity-20 backdrop-blur-sm rounded-lg px-3 py-1">
-            <span className="text-white text-xs font-medium">Certification Program</span>
+            <span className="text-white text-xs font-medium">
+              Certification Program
+            </span>
           </div>
         </div>
 
@@ -50,7 +54,10 @@ const CourseCard: React.FC<CourseCardProps> = ({ course, onViewDetails }) => {
         {/* Tech Stack Icons */}
         <div className="absolute bottom-16 left-6 flex items-center gap-3">
           {course.tags.slice(0, 4).map((tech, index) => (
-            <div key={index} className="w-10 h-10 bg-white bg-opacity-20 backdrop-blur-sm rounded-lg flex items-center justify-center">
+            <div
+              key={index}
+              className="w-10 h-10 bg-white bg-opacity-20 backdrop-blur-sm rounded-lg flex items-center justify-center"
+            >
               <span className="text-lg">{getTechIcon(tech)}</span>
             </div>
           ))}
@@ -73,10 +80,12 @@ const CourseCard: React.FC<CourseCardProps> = ({ course, onViewDetails }) => {
 
         {/* Technologies Covered */}
         <div className="mb-4">
-          <h4 className="text-sm font-semibold text-gray-800 mb-3">Technologies Covered</h4>
+          <h4 className="text-sm font-semibold text-gray-800 mb-3">
+            Technologies Covered
+          </h4>
           <div className="flex flex-wrap gap-2">
             {course.tags.slice(0, 3).map((tag, index) => (
-              <span 
+              <span
                 key={index}
                 className="px-3 py-1 bg-[#00AEFF] bg-opacity-10 text-[#00AEFF] rounded-full text-xs font-medium border border-[#00AEFF] border-opacity-20"
               >
@@ -84,7 +93,7 @@ const CourseCard: React.FC<CourseCardProps> = ({ course, onViewDetails }) => {
               </span>
             ))}
             {course.tags.length > 3 && (
-              <span className="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-xs font-medium">
+              <span className="px-4 py-2 bg-gray-100 text-gray-600 rounded-full text-xs font-medium">
                 +{course.tags.length - 3} more
               </span>
             )}
